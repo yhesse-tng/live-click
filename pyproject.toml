@@ -1,0 +1,25 @@
+[project]
+name = "live-click"
+version = "0.1.0"
+description = "Say what to click: push-to-talk -> local whisper -> Jev (OpenRouter) -> real click on macOS"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.2",
+    "pillow>=11",
+    "sounddevice>=0.5",
+    "pyobjc-framework-cocoa>=11",
+    "pyobjc-framework-quartz>=11",
+    # Speech-to-text. MLX on Apple silicon; torch is also used to probe for
+    # Metal, and is the fallback backend (with transformers) elsewhere.
+    "mlx-whisper>=0.4; platform_machine == 'arm64'",
+    "torch>=2.5",
+    "transformers>=4.45; platform_machine != 'arm64'",
+]
+
+[project.scripts]
+live-click = "live_click.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
